@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self' blob: data: https:; media-src 'self' blob:; script-src 'self'; style-src 'self' 'unsafe-inline'">
+  <title>Offline Music</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-theme="dark">
+
+<header class="top">
+  <h1>🎵 Offline Music</h1>
+  <span id="netBadge" class="badge">—</span>
+  <button class="icon" data-go="settings" title="Настройки">⚙️</button>
+</header>
+
+<main>
+  <!-- БИБЛИОТЕКА -->
+  <section id="view-library" class="view active">
+    <div class="toolbar">
+      <label class="btn">📁 Добавить<input type="file" id="fileInput" accept="audio/*" multiple hidden></label>
+      <button class="btn" id="shuffleBtn">🔀 Shuffle</button>
+    </div>
+    <div class="addurl">
+      <input id="urlInput" placeholder="Ссылка на трек (скачается при сети)">
+      <button class="btn" id="addUrlBtn">➕</button>
+    </div>
+    <div id="syncInfo" class="muted"></div>
+    <ul id="list" class="list"></ul>
+  </section>
+
+  <!-- ОПИСАНИЕ ТРЕКА -->
+  <section id="view-track" class="view">
+    <button class="back" data-go="library">← Назад</button>
+    <div class="cover">🎵</div>
+    <div class="fields">
+      <label>🎤 Исполнитель<input id="fArtist"></label>
+      <label>🏷️ Название<input id="fTitle"></label>
+      <label>💿 Альбом<input id="fAlbum"></label>
+      <label>📅 Год / дата создания<input id="fYear"></label>
+      <label>📝 Текст песни<textarea id="fLyrics" rows="8"></textarea></label>
+    </div>
+    <div class="row">
+      <button class="btn" id="saveTrack">💾 Сохранить</button>
+      <button class="btn" id="refreshMeta">🔄 Сверить в сети</button>
+      <button class="btn accent" id="openMixer">🎚️ Микшер</button>
+    </div>
+    <p id="metaStatus" class="muted"></p>
+  </section>
+
+  <!-- МИКШЕР -->
+  <section id="view-mixer" class="view">
+    <button class="back" data-go="track">← К описанию</button>
+    <h2>🎚️ Микшер</h2>
+    <div class="row" id="presets"></div>
+    <div class="row">
+      <button class="btn accent" id="autoBtn">🤖 Авто</button>
+      <button class="btn" id="resetBtn">↺ Сброс</button>
+    </div>
+    <div id="sliders" class="sliders"></div>
+    <p id="autoStatus" class="muted">Бустер ограничен +6 дБ, лимитер защищает динамик от искажений.</p>
+  </section>
+
+  <!-- НАСТРОЙКИ -->
+  <section id="view-settings" class="view">
+    <button class="back" data-go="library">← Назад</button>
+    <h2>⚙️ Настройки</h2>
+    <h3>🎨 Тема</h3>
+    <div class="seg" id="themes"></div>
+    <h3>📡 Авто-скачивание</h3>
+    <div class="seg" id="syncModes"></div>
+    <p class="muted">Загрузка стартует только при доступной сети и никогда не прерывает воспроизведение.</p>
+  </section>
+</main>
+
+<footer class="player">
+  <div id="nowTitle">Ничего не играет</div>
+  <input type="range" id="seek" min="0" max="100" value="0" step="0.1">
+  <div class="controls">
+    <span id="time">0:00 / 0:00</span>
+    <button id="prev">⏮</button>
+    <button id="play">▶️</button>
+    <button id="next">⏭</button>
+  </div>
+</footer>
+
+<script src="js/app.js"></script>
+</body>
+</html>
