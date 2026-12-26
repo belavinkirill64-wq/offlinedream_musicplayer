@@ -8,6 +8,9 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: offline-music
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -36,8 +39,8 @@ jobs:
         run: npx cap sync android
 
       - name: Build debug APK
-        working-directory: android
         run: |
+          cd android
           chmod +x gradlew
           ./gradlew assembleDebug --no-daemon
 
@@ -45,4 +48,4 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: offline-music-debug
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          path: offline-music/android/app/build/outputs/apk/debug/app-debug.apk
